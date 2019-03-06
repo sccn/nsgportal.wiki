@@ -1,0 +1,1 @@
+The plug-in may be downloaded from Github at https://github.com/sccn/nsgportal (select Download Zip on Github). To install the plug-in, simply uncompress in your EEGLAB /plugin folder. The plug-in should then appear in the EEGLAB Tools submenu.
