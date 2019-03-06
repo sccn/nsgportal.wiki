@@ -1,3 +1,0 @@
-There will be two approaches to using the Open EEGLAB Portal: either, as now only, through its NSG web interface (http://www.NSGportal.org), or by making use of the NSG command line RESTful interface (NSG-R). This document describes use of the web interface, As of Jan., 2019 a direct RESTful connection to the Portal directly from the EEGLAB menu and/or command line is under advanced development.
-
-The first step to using the Open EEGLAB Portal is to create an NSG account HERE (or by clicking on "Register account" on the NSG home page).
