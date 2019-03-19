@@ -1,0 +1,1 @@
+In this page we explain in detail the process of submitting and managing a job from the pop_nsg GUI.
