@@ -18,7 +18,7 @@ The **pop_nsg** command can take zero argument. In which case, it will bring up 
 
 Depending on the action, second argument will be either path to .zip or folder, or the job id or job structure. Optional arguments can be specified for 'run' action.
 
-## Run a job
+## Running a job
 Start by specifying the path to your job's zip file or folder:
 ```Matlab
 path2zip = '/Users/amon-ra/program_files/eeglab/plugins/nsgportal/demos/demo_jobs/TestingEEGLABNSG.zip';
@@ -42,13 +42,16 @@ Example of a run job command with optional arguments specified:
 The function returns the job object of the  recently submitted job (currentjob1), a structure containing information of all jobs in NSG under your credentials (alljobs), and history of EEG's command (com).
 
 ## Checking status of the job sequentially
-After the job is submitted it will be processed by NSG server. You can check the status of the job periodically by calling the function _nsg_recurspoll_, providing the jobid and the polling interval:
+After the job is submitted it will be processed by NSG server. You can check the status of the job periodically by calling the function _nsg_recurspoll_, providing the jobid and the polling interval (optional):
 ```
 jobstruct = nsg_recurspoll('runica_testing','pollinterval', 30);
 ```
+
+Please note that the polling interval should be specified in seconds and should be higher that 450 seconds. Please keep polling frequency as low as possible to avoid overloading NSG.
+
 The function returns a structure containing status of the job pertaining to the jobid. Once you verify that the job has been completed, you can retrieve its results using pop_nsg.
 
-## Retrieve results from a job
+## Retrieving results from a job
 Job's results can only be retrieved once the job has been completed. Check the job's status with **nsg_recurspoll** to confirm that the job has finished before accessing its result. Otherwise, the function call will error out.
 
 Accessing the job results simply by providing the job object:
@@ -57,7 +60,7 @@ Accessing the job results simply by providing the job object:
 ```
 _currentjob1_ contains the object of the job we want to retrieve results from. _currentjob2_ contains the result of that job. _alljobs_ and _com_ are also returned, containing information for all NSG jobs under the user's credentials and history of EEGLAB's command.
 
-## Delete a job
+## Deleting a job
 Syntax for deleting a job is similar to retrieving job results. Simply provides the job object as the second argument:
 ```
 [jobdeleted, alljobs, com] = pop_nsg('delete',currentjob1); 
