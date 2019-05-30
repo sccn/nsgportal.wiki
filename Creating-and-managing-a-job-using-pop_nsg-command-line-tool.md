@@ -11,7 +11,7 @@ Before writing pop_nsg scripts, make sure you set your NSG credentials using the
 
 ## Overview of _pop_nsg_ command
 The **pop_nsg** command can take zero argument. In which case, it will bring up the GUI interface (see [Demo 1](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Demo-1:-Creating-and-managing-a-job-form-pop_nsg-GUI)). Otherwise, the first argument specifies the action you want to take with NSG. It can be:
-* 'test': Perform test on the .zip or folder
+* 'test': Perform test on the .zip or folder on your local computer
 * 'output': Retrieve the output files of the job identifier or job structure
 * 'delete': Delete job  associated to job identifier or job structure
 * 'run': Submit .zip or folder provided as argument to run on NSG
