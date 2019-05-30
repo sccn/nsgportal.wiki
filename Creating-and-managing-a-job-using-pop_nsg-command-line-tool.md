@@ -16,7 +16,7 @@ The **_pop_nsg_** command can be called with no arguments, in which case it will
 * 'output': Retrieve the job output files [argument: job identifier or NSG job structure]
 * 'delete': Delete the job record from your NSG account [argument: job identifier or NSG job structure]
 
-## Running an NSG job from the MATLAB command line
+## Running an NSG job from the command line
 First save the path to the job zip file or folder as a MATLAB string:
 ```
 path2zip = '/Users/amon-ra/program_files/eeglab/plugins/nsgportal/demos/demo_jobs/TestingEEGLABNSG.zip';
