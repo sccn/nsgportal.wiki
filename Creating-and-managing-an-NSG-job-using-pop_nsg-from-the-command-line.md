@@ -10,7 +10,7 @@ Before running _pop_nsg_ scripts, specify your NSG credential using _pop_nsginfo
 </center>
 
 ## Overview of the _pop_nsg_ command
-The **_pop_nsg_** command can be called with no arguments, in which case it will bring up the GUI interface (see [Demo 1](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Demo-1:-Creating-and-managing-a-job-form-pop_nsg-GUI)). Else, the first argument to _pop_nsg_ should specify the action you want to take:
+The **_pop_nsg_** command can be called with no arguments, in which case it will bring up the GUI interface (see [Demo 1](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-a-job-from-pop_nsg-GUI)). Else, the first argument to _pop_nsg_ should specify the action you want to take:
 * 'test': Perform a test run on the local computer [argument: the job .zip file or folder]
 * 'run': Submit the job to run on NSG [argument: the job .zip file or folder]
 * 'output': Retrieve the job output files [argument: job identifier or NSG job structure]
