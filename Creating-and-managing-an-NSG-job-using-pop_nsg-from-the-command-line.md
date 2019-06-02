@@ -17,32 +17,33 @@ The **_pop_nsg_** command can be called with no arguments, in which case it will
 * 'delete': Delete the job record from your NSG account [argument: job identifier or NSG job structure]
 
 ## Running an NSG job from the command line
-First save the path to the job zip file or folder as a MATLAB string:
+In this example, we will assign the path to the job zip file or folder to a variable, but in general, the path can be passed directly as a string to the function:
 ```
 path2zip = '/Users/amon-ra/program_files/eeglab/plugins/nsgportal/demos/demo_jobs/TestingEEGLABNSG.zip';
 ```
-To run the job (using default options), use:
+To run the job using the default options use:
 ```
-[currentjob1, alljobs, com] = pop_nsg('run',path2zip); 
+[currentjob, alljobs] = pop_nsg('run',path2zip,'filename', 'run_ica_nsg.m');
 ```
+Notice here that a second pair of parameters was used here (```'filename', 'run_ica_nsg.m'```). This is necessary when using the option _'run'_ to specify which script should NSG execute in order to run the job. Then, the option 'filename' is mandatory when the option _'run'_ is used.
+
 The default options will assign a randomly generated ID to the job and will submit the job to run on NSG using default job parameters. 
 
 You may also specify some job parameters by providing Key-Value pair arguments to the function call. Optional arguments include:
-* 'jobid'     :   Client job ID string [default: none]
+* 'jobid'     :   Client job ID string [default value will be the job name trailed by a randon generated number eg: _jobname_1234_]
 * 'outfile'   :   Results filename string [default: ['nsgresults_', '_jobid_']]
 * 'runtime'   :   Maximum time (in hours) to allocate for running the job on NSG [default: 0.5]
-* 'filename'  :   Name of script file to run on NSG [default: 'test.m']
 * 'subdirname':   Name of the sub-directory containing the script file (if the script file is not in the top level folder) [default: none]
 
 Example of a 'run' command with optional arguments specified:
 ```
-[NSGjobstruct, alljobs, com] = pop_nsg('run', path2zip, 'jobid', 'runica_testing','runtime', 0.3,'filename', 'run_ica_nsg.m' ); 
+[NSGjobstruct, alljobs] = pop_nsg('run', path2zip, 'filename', 'run_ica_nsg.m', 'jobid', 'runica_testing', 'runtime', 0.3); 
 ```
 
-The function returns a MATLAB NSG job structure for the submitted job (_currentjob1_), a structure containing information about all jobs under your NSG credential (_alljobs_), plus a record of the EEGLAB command line call (_com_) for use by EEGLAB history.
+The function returns a MATLAB NSG job structure for the submitted job (_currentjob1_) and a structure containing information about all jobs under your NSG credential (_alljobs_).
 
 ## Checking job status periodically
-After the job is submitted it will be processed by the NSG server. You can check the status of the job periodically by calling the function _nsg_recurspoll_, providing as arguments the jobid and (optionally) the polling interval in seconds:
+After the job is submitted it will be processed by the NSG server. You can check the status of the job periodically by calling the function _nsg_recurspoll_, providing as arguments either the jobid, job URL or job structure, and (optionally) the polling interval in seconds. Here the jobid is used as the first argument:
 ```
 NSGjobstruct = nsg_recurspoll('runica_testing','pollinterval', 30);
 ```
@@ -54,18 +55,18 @@ _nsg_recurspoll_ [argument: jobid] returns a structure containing the status of 
 Job results can be retrieved after the job completes. Use _nsg_recurspoll_ to confirm that the job has finished before attempting to access its results.
 
 ## Retrieving job results
-Access job results by providing an NSG job structure to _pop_nsg_:
+Access job results by providing either the _jobid_, job URL or job structure to _pop_nsg_:
 ```
-[NSGjobstruct, alljobs, com] = pop_nsg('output', NSGjobstruct); 
+[NSGjobstruct, alljobs] = pop_nsg('output', NSGjobstruct); 
 ```
-The input _NSGjobstruct_ contains the NSG job structure for the job we want to retrieve results from. The output _NSGjobstruct_ also contains the output status of the job. Output variables _alljobs_ and _com_ contain current status information for all NSG jobs associated with the user credential and the issued command line string (for use by EEGLAB history).
+The input _NSGjobstruct_ contains the NSG job structure for the job we want to retrieve results from. The output _NSGjobstruct_ also contains the output status of the job. Output variable _alljobs_ contains current status information for all NSG jobs associated with the user credential.
 
 ## Deleting an NSG job
-To delete a job from the NSG record associated with the user NSG credential, provide the NSG job structure as a second argument:
+To delete a job from the NSG record associated with the user NSG credential, provide either the _jobid_, job URL or job structure as a second argument:
 ```
-[NSGjobstruct, alljobs, com] = pop_nsg('delete',NSGjobstruct); 
+[NSGjobstruct, alljobs] = pop_nsg('delete',NSGjobstruct); 
 ```
-Outputs are, as above, the modified NSG job structure, information for all NSG jobs associated with the user credential, and the issued command line string (for use by EEGLAB history).
+Outputs are, as above, the modified NSG job structure and the information for all NSG jobs associated with the user credential. Notice that after this command is executed the job is deleted from your account in NSG. The structure returned as output _NSGjobstruct_ is a reference to the deleted job (as it can be seen in the field ```NSGjobstruct.jobStage``` which is set to 'DELETED') and can not be used anymore to access the job.
 
 
 
