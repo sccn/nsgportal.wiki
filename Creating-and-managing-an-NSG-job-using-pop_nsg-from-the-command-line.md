@@ -25,7 +25,7 @@ To run the job using the default options use:
 ```
 [currentjob, alljobs] = pop_nsg('run',path2zip,'filename', 'run_ica_nsg.m');
 ```
-Notice here that a second pair of parameters was used here (```'filename', 'run_ica_nsg.m'```). This is necessary when using the option _'run'_ to specify which script should NSG execute in order to run the job. Then, the option 'filename' is mandatory when the option _'run'_ is used.
+Notice that a second pair of parameters was used here (```'filename', 'run_ica_nsg.m'```). This is necessary when using the option _'run'_ to specify which script should NSG execute in order to run the job. Thus the option 'filename' is mandatory when using the option _'run'_.
 
 The default options will assign a randomly generated ID to the job and will submit the job to run on NSG using default job parameters. 
 
