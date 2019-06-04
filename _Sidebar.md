@@ -3,6 +3,7 @@
 * [Registering on NSG](Registering-at-NSG)
 * [Using the Open EEGLAB Portal](Using-the-Open-EEGLAB-Portal)
 # EEGLAB plug in to NSG
+* [Registering on NSG-R](Registering-on-NSG-R)
 * [Using EEGLAB plug in GUI to NSG](Using-EEGLAB-plug-in-to-NSG)
 * [EEGLAB command line tools to NSG](EEGLAB-command-line-tools-to-RESTful-interface)
 # Demos
