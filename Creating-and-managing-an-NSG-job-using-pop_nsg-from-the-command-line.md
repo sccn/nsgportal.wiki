@@ -66,7 +66,7 @@ To delete a job from the NSG record associated with the user NSG credential, pro
 ```
 [NSGjobstruct, alljobs] = pop_nsg('delete',NSGjobstruct); 
 ```
-Outputs are, as above, the modified NSG job structure and the information for all NSG jobs associated with the user credential. Notice that after this command is executed the job is deleted from your account in NSG. The structure returned as output _NSGjobstruct_ is a reference to the deleted job (as it can be seen in the field ```NSGjobstruct.jobStage``` which is set to 'DELETED') and can not be used anymore to access the job.
+Outputs are, as above, the modified NSG job structure and the information for all NSG jobs associated with the user credential. Notice that after this command is executed the job is deleted from your account in NSG. The structure returned as output _NSGjobstruct_ is a reference to the deleted job (as it can be seen in the field ```NSGjobstruct.jobStage``` which is set to 'DELETED') and cannot be used anymore to access the job.
 
 
 
