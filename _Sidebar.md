@@ -1,7 +1,6 @@
 # EEGLAB on NSG
 * [EEGLAB on NSG](Home)
-* [Registering at NSG](Registering-at-NSG)
-# Open EEGLAB Portal
+* [Registering on NSG](Registering-at-NSG)
 * [Using the Open EEGLAB Portal](Using-the-Open-EEGLAB-Portal)
 # EEGLAB plug in to NSG
 * [Using EEGLAB plug in GUI to NSG](Using-EEGLAB-plug-in-to-NSG)
