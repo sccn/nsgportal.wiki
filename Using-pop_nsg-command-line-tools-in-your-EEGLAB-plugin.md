@@ -92,7 +92,7 @@ pop_saveset(EEG,'filename', EEG.filename, 'filepath',tmpJobPath);
 Here the name of the data file was not changed but it may be modified to be consistent with its treatment in the next section.
 
 ### Section 3: Managing m-file to be executed in NSG
-Here the script to be executed in NSG will be written in a programmatic way (see Section 3 in the code). This allows the script to flexibly adapt to different input options that cannot be foreseen. In our example the name of the dataset and the ICA algorithm are provided as inputs through GUI or command-line. These values are used then to write the NSG script:
+Here the script to be executed in NSG will be written in a programmatic way (see Section 3 in the code). This allows the script to flexibly adapt to different input options that cannot be foreseen. In our example the name of the dataset and the ICA algorithm are provided as inputs through GUI or command line. These values are used then to write the NSG script:
 
 ```
 fid = fopen( fullfile(tmpJobPath,'runicansg_job.m'), 'w');
@@ -118,17 +118,17 @@ In Section 2 and 3, the job files were created in the folder *runicansgtmp*. In 
 ```
 jobstruct = pop_nsg('run',tmpJobPath,'filename', 'runicansg_job.m', 'jobid', jobID,'runtime', 0.5); 
 ```
-Observe here that although some NSG options are hard-coded in the plugin code, it may be possible for the programmer to allow the input of these options from the plugin function.
+Observe here that although some NSG options are hard-coded in the plugin code, it is possible for the programmer to allow specifying these options from the plugin function.
 
- Alternatively, the plugin function may end up in this section (Section4) and the user can be routed to track the job status from the *pop_nsg* GUI. Notice the jobs may take some time to stage in NSG and then to be processed, so in the case you don't want your computer waiting for the job to finish, we encourage the developer to follow this advice. If on the other hand, the programmer is willing to develop a plugin that will hang until the process is finished then the function must continue as in our example.
+Alternatively, the plugin function may end at this section (Section 4) and the user can be routed to track the job status from the *pop_nsg* GUI. Notice that the jobs may take some time to stage in NSG and then to be processed, so in the case you don't want your computer waiting for the job to finish, we encourage the developer to follow this advice. If on the other hand, the programmer is willing to develop a plugin that will hang until the process is finished then the function must continue as in our example.
 
-### Section 5: Activating sequential polling from NSG
-In this part of the code, we trigger the execution of a sequential job status polling through *nsg_recurspoll.m* for the job recently submitted.
+### Section 5: Activating periodical job status polling from NSG
+In this part of the code, we trigger the execution of a periodical job status polling through *nsg_recurspoll.m* for the job recently submitted.
  
 ```
 jobstructout = nsg_recurspoll(jobstruct,'pollinterval', 60);
 ```
-Then, the function will retreive the job status every 60 seconds (see option *'pollinterval'*) and will stop its execution once the job is completed.
+Then, the function will retrieve the job status every 60 seconds (see option *'pollinterval'*) and will stop its execution once the job is completed.
 
 ### Section 6: Downloading results
 After exiting the function *nsg_recurspoll.m* the results of the submitted task are downloaded. 
@@ -143,27 +143,27 @@ Alternatively, the job can be removed from NSG.
 ```
 pop_nsg('delete',jobstructout);
 ```
-Generally, while using this scheme with *pop_nsg* command line tools, it is recommendable as a good practice, to remove the job once the results are retrieved. This will avoid cluttering your NSG account with jobs not needed anymore.
+Generally, while using this scheme with *pop_nsg* command line tools, it is recommended as a good practice to remove the job once the results are retrieved. This will avoid cluttering your NSG account with jobs not needed anymore.
 For the sake of simplicity in our example, we used a hard-coded job ID. This may be OK if no other job is submitted from the plugin while there is one still being processed at NSG, and if the job is deleted (as in this section) after retrieving the results. However, if developers are planning to deal with multiple and/or simultaneous submissions, we encourage them to create and use a different scheme for generating job IDs, so issues while identifying jobs at NSG do not arise. 
 
 ### Section 8: Loading results in EEGLAB and returning results
 Here the EEG set with the computed ICA decomposition are loaded and returned as output.
-Here the path to the output folder defined in nsg_info.m is used.
+Here the path to the output folder defined in *nsg_info.m* is used.
 
 ```
 OUT_EEG = pop_loadset(EEG.filename,fullfile(outputfolder,['nsgresults_' jobID],foldername));
 ```
 
-## Example on executing pop_runicansg
- In this example, we will use the plugin *pop_runicansg* in a sample EEG dataset. A few observations will be made on the performance, messages, and files generated during the execution.
+## Example on executing *pop_runicansg*
+In this example, we will use the plugin *pop_runicansg* with a sample EEG dataset. A few observations will be made on the performance, messages, and files generated during the execution.
 
 ### Load data
- Here we will use the EEG sample data *eeglab_data_epochs_ica.set* distributed with EEGLAB and located in *../eeglab/sample_data/* . To load the data either use the GUI from the main EEGLAB GUI (**File > Load existing dataset**) or by using the command line call to pop_loadset (see example below).
+ Here we will use the EEG sample data *eeglab_data_epochs_ica.set* distributed with EEGLAB and located in *../eeglab/sample_data/* . To load the data either use the GUI from the main EEGLAB GUI (**File > Load existing dataset**) or by using the command line call to *pop_loadset* (see example below).
  
  `EEG = pop_loadset('filename','eeglab_data_epochs_ica.set','filepath','/eeglab/sample_data/');`
 
 
-### Call and execute pop_runicansg
+### Call and execute *pop_runicansg*
 We will now compute the ICA decomposition of the EEG data lodaded in the previous section by using *pop_runicansg* and selecting the 'runica' method. To execute this in the plugin either go to **Tools > Run ICA NSG** and select the ICA method 'runica' in the new GUI that will pop up. Press OK, after the selection.
  To execute the same procces but from the command line, use the following command:
  
@@ -171,8 +171,8 @@ We will now compute the ICA decomposition of the EEG data lodaded in the previou
  OUT_EEG = pop_runicansg(EEG,'icatype','runica');
  ```
  
-### While waiting the results
-After calling and executing *pop_runicansg*  you will see in the MATLAB Command Windows a somehow similar message to this one (it may variate across jobs submissions, but will preserve pretty much the format):
+### While waiting for the results
+After calling and executing *pop_runicansg*  you will see in the MATLAB Command Windows a somewhat similar message to this one (it may vary across jobs submissions, but will generally preserve the format):
 
 ```
 1  >> Scaling components to RMS microvolt
@@ -212,11 +212,11 @@ After calling and executing *pop_runicansg*  you will see in the MATLAB Command 
 35 >> Scaling components to RMS microvolt
 ```
 
-The first and second lines are indicating that the dataset provided as an input was saved in the temporal folder *runicansgtmp*. The following two lines (line 3 and 4) are confirming that the job was submitted to NSG. Then the next lines from 5 to 14 are sequential updates on the status of the job. Lines 15 to 32 are related to the download of the results of the job. Then the rest of the lines (33-35) are just informing about the loading of the data for the output of the function.
-Note this is the whole output print of a job, so to generate all these messages will require the execution to fully finish. Consider this may take some time.
+The first and second lines indicate that the dataset provided as an input was saved in the temporary folder *runicansgtmp*. The following two lines (line 3 and 4) confirm that the job was submitted to NSG. Then the next lines from 5 to 14 are periodical updates on the status of the job. Lines 15 to 32 indicate the download of the job's results. The rest of the lines (33-35) inform us about the loading of the function's output.
+Note that this is the whole output print of a job, so to generate all these messages will require the execution to fully finish. Consider this may take some time.
 
- If you feel curiosity regarding the job generated from the call of  *pop_runicansg*, check the folder indicated for NSG downloads and go to a folder named '*runicansgtmp*'. This will contain the files and data submitted to NSG as a job.
+If you are curious about the job generated by calling *pop_runicansg*, check the folder indicated for NSG downloads and go to a folder named '*runicansgtmp*'. This will contain the files and data submitted to NSG as a job.
  
 ##  Final notes
-Here we showed through an example of how HPC resources can be integrated seamlessly in an EEGLAB plugin implementation by using *pop_nsg* command line tools.
-This example though does not pretend to be a strict guide on how to implement a plugin with NSG capabilities but as proof of concept regarding that idea. In addition, the implementation scheme may be used as an alternative for the implementation of EEGLAB plugins with NSG capabilities.
+Here we showed through an example how HPC resources can be integrated seamlessly in an EEGLAB plugin implementation by using *pop_nsg* command line tools.
+Do note that this example is not a strict guide on how to implement a plugin with NSG capabilities but a proof of concept of the idea. In addition, the implementation scheme may be used as an alternative for the implementation of EEGLAB plugins with NSG capabilities.
