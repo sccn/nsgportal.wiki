@@ -107,7 +107,7 @@ The final script to be submitted to NSG may look like the following (if e.g., *i
 eeglab;
 EEG = pop_loadset('tempdatafile.set');
 EEG = pop_runica(EEG, 'icatype','runica');
-pop_saveset(EEG, 'filename', 'eeglab_dataset.set');
+pop_saveset(EEG, 'filename', 'tempdatafile.set');
 ```
 
 The programmatic way used here may be avoided if the options are known beforehand or, for example, if we rename the data to match the name to be used in the script. 
