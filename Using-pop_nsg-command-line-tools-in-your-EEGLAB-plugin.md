@@ -92,7 +92,7 @@ pop_saveset(EEG,'filename', EEG.filename, 'filepath',tmpJobPath);
 Here the name of the data file was not changed but it may be modified to be consistent with its treatment in the next section.
 
 ### Section 3: Managing m-file to be executed in NSG
-Here the script to be executed in NSG will be written in a programmatic way (see Section 3 in the code). This allows the script to flexibly adapt to different input options that cannot be foreseen. In our example the name of the dataset and the ICA algorithm are provided as inputs through GUI or command-line. These values are used them to write the NSG script:
+Here the script to be executed in NSG will be written in a programmatic way (see Section 3 in the code). This allows the script to flexibly adapt to different input options that cannot be foreseen. In our example the name of the dataset and the ICA algorithm are provided as inputs through GUI or command-line. These values are used then to write the NSG script:
 
 ```
 fid = fopen( fullfile(tmpJobPath,'runicansg_job.m'), 'w');
