@@ -1,4 +1,4 @@
-Just like many other EEGLAB functions, users can interact with _pop_nsg_ through either the graphic user interface or using command line tools. The command line tools allow users to largely automate their analysis and make the process easy to reproduce. Here we describe the process of submitting and managing a job using the command line options in _pop_nsg_. 
+This tutorial describes in details the process of submitting and managing a job using the command line options in _pop_nsg_. 
 
 We will use the same job created in section [Preparing your files to submit a job](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Preparing-your-files-to-submit-a-job) and used in the [Demo 1](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Demo-1:-Creating-and-managing-a-job-form-pop_nsg-GUI). You can download the tutorial script [here](https://github.com/sccn/nsgportal/blob/master/demos/demo_command_line_tools.m) to follow along.
 
