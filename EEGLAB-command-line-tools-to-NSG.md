@@ -1,12 +1,7 @@
-Just like many other EEGLAB functions, users can interact with *pop_nsg* through either the graphic user interface or using command line tools. The command line tools allow users to largely automate their analysis and make the process easy to reproduce. Inthis section we introduce the EEGLAB command line tools to NSG.
+Just like many other EEGLAB functions, users can interact with *pop_nsg* through either the graphic user interface or using command line tools. The command line tools allow users to largely automate their analysis and make the process easy to reproduce. In this section, we introduce the EEGLAB command line tools to NSG.
 
 # Using EEGLAB command line tools to NSG
-<!--Considere remove  -->
-Users must first install the plug-in. It may be downloaded from Github at https://github.com/sccn/nsgportal (select Download Zip on Github). To install the plug-in, simply uncompress it into your EEGLAB You can verify/plugin folder. Verifying the installation by typing *help pop_nsg* and running it in the MATLAB Command Window. *pop_nsg* help message should display in the window indicating a successful installation.
-<!--Considere remove -->
-
-
-Command line acces to NSG from EEGLAB is mainly performed through two functions: *pop_nsginfo* and *pop_nsg*. The fisrt function (*pop_nsginfo*) is used to setup your NSG credential, while *pop_nsg* will allow you to manage your NSG jobs. These functions are instroduced in more detail in the next sections.
+Command line access to NSG from EEGLAB is mainly performed through two functions: *pop_nsginfo* and *pop_nsg*. The first function (*pop_nsginfo*) is used to setup your NSG credential, while *pop_nsg* will allow you to manage your NSG jobs. These functions are introduced in more detail in the next sections.
 
 ## Setting credentials - *pop_nsginfo*
 Use function *pop_nsginfo* to specify your NSG credentials. The function accepts key-value pair inputs, allowing users to specify their NSG user name (option ***'nsgusername'***), user password (option ***'nsgpassword'***), and path to folder where NSG data will be downloaded (option ***'outputfolder'***). NSG key and NSG url are acceptable keys but need not be changed. See code snippet below for an example of *pop_nsginfo* command line call:  
@@ -34,7 +29,7 @@ In the case of using the options ***'run'*** or ***'test'***, the second argumen
 [NSGJobStructure, AllNSGJobStructure] = pop_nsg('test', 'path/to/my/job/folder', 'filename', 'my_job_script.m');
 ```
 
-The two outputs of *pop_nsg* above are (1) *NSGJobStructure*: the NSG job strucure containing all relevant information of the submitted job (not available for option ***'test'***) and (2) *AllNSGJobStructure* : array of all NSG jobs currently in your account (available from all *pop_nsg* options).
+The two outputs of *pop_nsg* above are (1) *NSGJobStructure*: the NSG job structure containing all relevant information of the submitted job (not available for option ***'test'***) and (2) *AllNSGJobStructure* : array of all NSG jobs currently in your account (available from all *pop_nsg* options).
  
 To call *pop_nsg* with options ***'output'*** or ***'delete'*** simply pass the job ID (ID can be assigned by user during job submission), the NSG job structure (see above) or the job URL (unique NSG identifier for a job. see *NSGJobStructure.jobstatus.selfUri.url*). For instance:
 
@@ -70,4 +65,4 @@ NSGJobStructure = nsg_recurspoll('My_Job_ID', 'pollinterval', 120 );
 
 # Summary
 This article introduced you to the command line tools of EEGLAB plug-in to NSG. To see detailed explanation and examples of how to use EEGLAB to NSG command line tool, check out [this tutorial](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line).
- Note that any function of EEGLAB plugin to NSG, you can type "help *function_name*" to read its full documentation. The documentation is a great source explaining what the function does, examples of how to use it, what inputs  are allowed, and what outputs it produces. It should always be your go-to when you're unsure about how to use the function.
+ Note that any function of EEGLAB plugin to NSG, you can type "help *function_name*" to read its full documentation. The documentation is a great source explaining what the function does, examples of how to use it, what inputs are allowed, and what outputs it produces. It should always be your go-to when you're unsure about how to use the function.
