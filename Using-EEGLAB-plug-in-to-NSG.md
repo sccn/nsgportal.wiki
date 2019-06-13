@@ -1,16 +1,3 @@
-The plug-in may be downloaded from Github at https://github.com/sccn/nsgportal (select Download Zip on Github). To install the plug-in, simply uncompress in your EEGLAB /plugin folder. The plug-in should then appear in the EEGLAB Tools submenu.
-
-<center>
-<img src="https://github.com/nucleuscub/pop_nsg_wiki/blob/master/docs/img/500px-Nsgmenu.png" alt="drawing" width="500"/>
-</center>
-
-
-## Setting credentials
-The first step is to specify your NSG credentials. Use menu item **Tools > Send to NSG portal > NSG portal settings and credentials**. Simply enter your NSG user name and user password (see description above on this page). Inputs **NSG key** and **NSG Url** do not need to be modified. The entry **Output folder** is the folder where NSG data will be downloaded.
-
-<center>
-<img src="https://github.com/nucleuscub/pop_nsg_wiki/blob/master/docs/img/500px-Nsgcredentials.png" alt="drawing" width="500"/>
-</center>
 
 ## NSG-EEGLAB graphical user interface: pop_nsg
 The second step is to submit a job. Use menu item **Tools > Send to NSG portal > Execute EEGLAB script on NSG portal**.
