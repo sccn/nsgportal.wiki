@@ -4,7 +4,7 @@
 * [Using the Open EEGLAB Portal](Using-the-Open-EEGLAB-Portal)
 # EEGLAB plug in to NSG
 * [Registering on NSG-R](Registering-on-NSG-R)
-* [Installing the plugin](Installing-the-plugin)
+* [Setting up the plugin](Setting-up-the-plugin)
 * [EEGLAB plugin GUI to NSG](Using-EEGLAB-plug-in-to-NSG)
 * [EEGLAB command line tools to NSG](EEGLAB-command-line-tools-to-NSG)
 # Tutorials
