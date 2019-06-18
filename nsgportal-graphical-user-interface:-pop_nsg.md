@@ -1,5 +1,5 @@
 
-# NSG-EEGLAB graphical user interface: pop_nsg
+# *nsgportal* graphical user interface: pop_nsg
 
 Interaction with key function in EEGLAB is mostly supported through both, command line and graphical user interface (GUI). The *nsgportal* also follows this filosophy. In this section, we introduce the GUI supporting the plugin *nsgportal* through its main function, *pop_nsg*. A more advanced tutorial on using the plugin from its GUI will be addressed in the next sections (see [here](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-a-job-from-pop_nsg-GUI)).
 
