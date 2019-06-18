@@ -5,8 +5,8 @@
 # EEGLAB plug in to NSG
 * [Registering on NSG-R](Registering-on-NSG-R)
 * [Setting up the plug-in](Setting-up-the-plugin)
-* [EEGLAB plugin GUI to NSG](nsgportal-graphical-user-interface:-pop_nsg)
-* [EEGLAB command line tools to NSG](nsgportal-command-line-tools)
+* [nsgportal plugin GUI](nsgportal-graphical-user-interface:-pop_nsg)
+* [nsgportal command line toolsG](nsgportal-command-line-tools)
 # Tutorials
 * [Tutorial 1: Creating and managing an NSG job from the _pop_nsg_ GUI](Creating-and-managing-a-job-from-pop_nsg-GUI)
 * [Tutorial 2: Creating and managing an NSG job using _pop_nsg_ from the command line](Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line)
