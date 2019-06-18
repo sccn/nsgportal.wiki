@@ -1,7 +1,7 @@
 
 # *nsgportal* graphical user interface: pop_nsg
 
-Interaction with key function in EEGLAB is mostly supported through both, command line and graphical user interface (GUI). The *nsgportal* also follows this filosophy. In this section, we introduce the GUI supporting the plugin *nsgportal* through its main function, *pop_nsg*. A more advanced tutorial on using the plugin from its GUI will be addressed in the next sections (see [here](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-a-job-from-pop_nsg-GUI)).
+Interaction with key function in EEGLAB is mostly supported through both, command line and graphical user interface (GUI). The *nsgportal* also follows this philosophy. In this section, we introduce the GUI supporting the plugin *nsgportal* through its main function, *pop_nsg*. A more advanced tutorial on using the plugin from its GUI will be addressed in the next sections (see [here](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-a-job-from-pop_nsg-GUI)).
 
 ## The *pop_nsg* GUI
 To call the *pop_nsg* GUI, simply type *pop_nsg* from the MATLAB command windows. The GUI depicted below will pop up. the GUI can also be invoked from the EEGLAB main GUI by clicking ***Tools > NSG portal > NSG portal settings and credentials***. For this, the plugin *nsgportal*  has to be installed before (see [this](https://github.com/sccn/nsgportal/wiki/Registering-on-NSG-R) section). 
@@ -39,7 +39,7 @@ Component list:
  This section is comprised of the following components:
  
  1. Button **Refresh job list**: Refresh the list of all of your NSG jobs.
- 2. Check box **Auto-refresh job list**: Automatically refresh the list of all of your NSG jobs.
+ 2. Checkbox **Auto-refresh job list**: Automatically refresh the list of all of your NSG jobs.
  3. Button **Delete this NSG job**: Delete the currently selected job
  4. List box **Select job**: List of all jobs under your credentials in NSG. A color code is used here to inform on the status of the jobs in this list. The legend can be found below the list box.
  5. Button **Matlab output log**: Download and display MATLAB command line output for the currently selected job. Intermediate job logs can be also visualized from here. In the figure above, this option appears disabled since there is no current job on the list.
