@@ -176,7 +176,7 @@ In this example, we apply the completed plug-in *pop_icansg* to a sample EEG dat
 
 ### Call the plug-in *pop_icansg*
 
-We now compute the ICA decomposition of the loaded EEG dataset using *pop_icansg*, selecting the 'runica' method. To perform this, select EEGLAB menu item **Tools > Run ICA NSG** and then select the ICA method 'runica' in the pop up parameter selection window. Press OK, after the selection.
+We now compute the ICA decomposition of the loaded EEG dataset using *pop_icansg*, selecting the 'runica' method. To perform this, select EEGLAB menu item **Tools > Run ICA via NSG** and then select the ICA method 'runica' in the pop up parameter selection window. Press OK, after the selection.
  Else, to execute the same process but from the command line, use the following command:
  
  ```
