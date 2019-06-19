@@ -90,7 +90,8 @@ Next, save the input data in the temporary folder via the following code:
 
 ```
 % Save data in the folder previously created. 
-% Here you may change the filename to match the one in the script to be executed via NSG
+% Here you may change the filename to match 
+% the one in the script to be executed via NSG
 
 pop_saveset(EEG,'filename', EEG.filename, 'filepath',tmpJobPath);
 ```
