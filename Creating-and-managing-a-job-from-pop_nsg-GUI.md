@@ -8,3 +8,19 @@ Call the *pop_nsg* GUI by typing *pop_nsg* from the MATLAB command windows. The 
 <center>
 <img src="https://github.com/sccn/nsgportal/blob/master/docs/img/pop_nsgguineu.jpg" alt="drawing" width="800"/>
 </center>
+
+From this GUI we can submit and manage NSG jobs. These functionalities will be demoed below.
+
+### Testing your job locally
+
+### Submitting a job to NSG
+
+### Checking job status periodically
+
+### Retrieving job information: Intermediate messages, files and error logs
+
+### Retrieving and loading results
+
+### Deleting a job
+
+## Summary
