@@ -9,7 +9,7 @@
   
 The example plug-in (*pop_icansg*) implemented for this tutorial is distributed with the *nsgportal* plug-in files and can be found in *nsgportal/demos/demo_plugin/icansg/*. To install the plug-in, move the folder containing the plug-in (*icansg*) to *../eeglab/plugins* and restart EEGLAB.
 
-In the plug-in folder you will find two  files, [eegplugin_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/eegplugin_runicansg.m) and [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).
+In the plug-in folder you will find two  files, [eegplugin_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/runicansg/eegplugin_runicansg.m) and [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).
  The first function enables the user to launch the plug-in from the EEGLAB menu and provides the current EEG dataset structure (the dataset currently loaded in EEGLAB) as an input to *pop_icansg.m*. An explanation of the syntax used in this function can be found in [this EEGLAB wiki section](https://sccn.ucsd.edu/wiki/A07:_Contributing_to_EEGLAB#How_to_write_an_EEGLAB_extension)  
  
 The second function will be the focus of this tutorial. The aim of the plug-in is to perform ICA decomposition via NSG using one of two implemented decomposition approaches, 'runica' or 'jader', that perform Infomax and JADE ICA decomposition, respectively. If called from the EEGLAB menu (see figure below) the plug-in will use the current EEG dataset structure in EEGLAB, and will pop up an option entry window asking which ICA method to use. 
