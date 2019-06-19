@@ -1,6 +1,6 @@
 This tutorial describes in details the process of submitting and managing a job using the command line options in _pop_nsg_. 
 
-Before following the tutorial, you will need to install the plug-in and set up your NSG credentials. Refer to [this section](https://github.com/sccn/nsgportal/wiki/Setting-up-the-plug-in) for detailed instructions.
+Before following the tutorial, you will need to install the plug-in and set up your NSG credentials. If you haven't done so, refer to [this section](https://github.com/sccn/nsgportal/wiki/Setting-up-the-plug-in) for detailed instructions.
 
 We will use the same job created in section [Preparing your files to submit a job](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Preparing-your-files-to-submit-a-job) and used in the [Demo 1](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Demo-1:-Creating-and-managing-a-job-form-pop_nsg-GUI). You can download the tutorial script [here](https://github.com/sccn/nsgportal/blob/master/demos/demo_command_line_tools.m) to follow along.
 
