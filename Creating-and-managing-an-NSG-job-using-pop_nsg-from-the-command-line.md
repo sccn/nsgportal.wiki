@@ -1,13 +1,8 @@
 This tutorial describes in details the process of submitting and managing a job using the command line options in _pop_nsg_. 
 
+Before following the tutorial, you will need to install the plug-in and set up your NSG credentials. Refer to [this section](https://github.com/sccn/nsgportal/wiki/Setting-up-the-plug-in) for detailed instructions.
+
 We will use the same job created in section [Preparing your files to submit a job](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Preparing-your-files-to-submit-a-job) and used in the [Demo 1](https://github.com/nucleuscub/pop_nsg_wiki/wiki/Demo-1:-Creating-and-managing-a-job-form-pop_nsg-GUI). You can download the tutorial script [here](https://github.com/sccn/nsgportal/blob/master/demos/demo_command_line_tools.m) to follow along.
-
-## Specifying an NSG credential
-Before running _pop_nsg_ scripts, specify your NSG credential using _pop_nsginfo_ either through the EEGLAB menu item **Tools > Send to NSG portal > Change NSG portal settings and credentials** or by calling the function _pop_nsginfo_ through the command line. Enter your NSG user name and password in the pop-up GUI. Inputs **NSG key** and **NSG Url** do not need to be modified. The **Output folder** will be the NSG output destination.
-
-<center>
-<img src="https://github.com/nucleuscub/pop_nsg_wiki/blob/master/docs/img/500px-Nsgcredentials.png" alt="drawing" width="500"/>
-</center>
 
 ## Overview of the _pop_nsg_ command
 The **_pop_nsg_** command can be called with no arguments, in which case it will bring up the GUI interface (see [Demo 1](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-a-job-from-pop_nsg-GUI)). Else, the first argument to _pop_nsg_ should specify the action you want to take:
