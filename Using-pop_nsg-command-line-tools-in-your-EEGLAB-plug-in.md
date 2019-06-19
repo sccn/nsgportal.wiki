@@ -33,7 +33,7 @@ After calling and executing the plug-in, the function *pop_icansg* will create a
 7.  Delete the job from your NSG job list
 8.  Load the results into EEGLAB and return them in the plug-in command output.
 
-The following subsections explain these steps in detail. The subsection headings are direct references to comment headings in the [*pop_icansg.m*] function (https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).  
+The following subsections explain these steps in detail. The subsection headings are direct references to comment headings in the function [*pop_icansg.m*] (https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).  
  
 ### Section 1: Accept the plug-in inputs 
 ```
@@ -68,7 +68,7 @@ In the code above, the plug-in deals with the  *pop_icansg.m* inputs. The code s
 
 ### Section 2: Create a temporary folder and save the input data to it. 
 
-In the first part of this section, your NSG credentials and options (including the location of output folder to receive the results) are retrieved by invoking *nsg_info.m*. These options, of course, must already have been put in place using *pop_nsginfo.m* as explained [elsewhere](https://github.com/sccn/nsgportal/wiki/Using-EEGLAB-plug-in-to-NSG#setting-credentials). 
+In the first part of this section, your NSG credentials and options (including the location of output folder to receive the results) are retrieved by invoking *nsg_info.m*. These options, of course, must already have been put in place using *pop_nsginfo.m* as [explained here](https://github.com/sccn/nsgportal/wiki/Using-EEGLAB-plug-in-to-NSG#setting-credentials). 
 This information is used to create a temporary folder (here *icansgtmp*) in the NSG output folder (as defined in *pop_nsginfo.m*).
 The location of the temporary output folder is freely selectable. Here we use the output folder defined in the NSG options, as we assume the user has permissions to write and modify files in this location (since the option was previously defined by the user).
 
