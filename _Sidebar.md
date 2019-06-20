@@ -2,7 +2,7 @@
 * [EEGLAB on NSG](Home)
 * [Registering on NSG](Registering-at-NSG)
 * [Using the Open EEGLAB Portal](Using-the-Open-EEGLAB-Portal)
-# EEGLAB plug in to NSG: nsgtools
+# EEGLAB plug in to NSG: nsportal
 * [Setting up the plug-in](Setting-up-the-plug-in)
 * [nsgportal plug-in GUI](https://github.com/sccn/nsgportal/wiki/nsgportal-graphical-user-interface:-pop_nsg)
 * [nsgportal command line tools](nsgportal-command-line-tools)
