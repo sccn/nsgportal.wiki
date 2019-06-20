@@ -1,7 +1,7 @@
-Just like many other EEGLAB functions, users can interact with *pop_nsg* through either the graphic user interface or using command line tools. The command line tools allow users to largely automate their analysis and make the process easy to reproduce. In this section, we introduce the EEGLAB command line tools to NSG.
+Just like many other EEGLAB functions, users can interact with *nsgportal* through either the graphic user interface or using command line tools. The command line tools allow users to largely automate their analysis and make the process easy to reproduce. In this section, we introduce the *nsgportal* command line tools to NSG.
 
 # Using EEGLAB command line tools to NSG
-Command line access to NSG from EEGLAB is mainly performed through two functions: *pop_nsginfo* and *pop_nsg*. The first function (*pop_nsginfo*) is used to setup your NSG credential, while *pop_nsg* will allow you to manage your NSG jobs. These functions are introduced in more detail in the next sections.
+Command line access to NSG from EEGLAB is mainly performed through two functions: *pop_nsginfo()* and *pop_nsg()*. The first function (*pop_nsginfo*) is used to setup your NSG credential, while *pop_nsg* will allow you to manage your NSG jobs. These functions are introduced in more detail in the next sections.
 
 ## Setting credentials - *pop_nsginfo*
 Use function *pop_nsginfo* to specify your NSG credentials. The function accepts key-value pair inputs, allowing users to specify their NSG user name (option ***'nsgusername'***), user password (option ***'nsgpassword'***), and path to folder where NSG data will be downloaded (option ***'outputfolder'***). NSG key and NSG url are acceptable keys but need not be changed. See code snippet below for an example of *pop_nsginfo* command line call:  
@@ -11,7 +11,7 @@ pop_nsginfo('nsgusername', 'your_username', 'nsgpassword', 'your_password', 'out
 Running *pop_nsginfo* without any arguments will bring up its GUI interface.
 
 ## Managing your NSG jobs - *pop_nsg*
-The function *pop_nsg*  is the workhorse of the EEGLAB command line tools to NSG. Different way to call the function allows you to:
+The function *pop_nsg*  is the workhorse of the EEGLAB command line tools to NSG. Different ways to call the function allows you to:
 
 1. Create and run NSG job (*pop_nsg* option ***'run'***)
 2. Test the job on your local computer (*pop_nsg* option ***'test'***)
@@ -23,7 +23,7 @@ In general, calling *pop_nsg* with these options should be done following the sc
 ```
 [NSGJobStructure, AllNSGJobStructure] = pop_nsg('option_name', 'option_value');
 ```
-In the case of using the options ***'run'*** or ***'test'***, the second argument mut be alway the path to the zip file or folder contaiing the job to be submitted or tested. Using these option also required a second pair of arguments defining the script (.m) to be run in your test or NSG run (option ***'filena,e'***). For instance:
+In the case of using the options ***'run'*** or ***'test'***, the second argument mut be always the path to the zip file or folder containing the job to be submitted or tested. Using these options also require a second pair of arguments defining the script (.m) to be run in your test or NSG run (option ***'filename'***). For instance:
 
 ```
 [NSGJobStructure, AllNSGJobStructure] = pop_nsg('test', 'path/to/my/job/folder', 'filename', 'my_job_script.m');
