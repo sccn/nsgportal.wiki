@@ -2,7 +2,7 @@
 In this tutorial we will address the creation and managing of NSG jobs from EEGLAB by using the plugin *nsgportal*. Specifically, the tutorial will focus on performing these tasks from the pop_nsg GUI.
 Across the tutorial we will use a sample job distributed with the plug-in files. This job was previously used in the section [*Using the Open EEGLAB Portal*](https://github.com/sccn/nsgportal/wiki/Using-the-Open-EEGLAB-Portal).
 
-To start the tutorial, launch the *pop_nsg* GUI by clicking **Tools > NSG Tools > NSG account info** as in the figure below:
+To start the tutorial, launch the *pop_nsg* GUI by clicking **Tools > NSG Tools > Manage NSG jobs** as in the figure below:
 
 <!-- EEGLAB GUI to launch pop_nsg-->
 
@@ -21,7 +21,7 @@ The GUI depicted below will pop up. The GUI can also be invoked from the MATLAB 
 To submit a job from the pop_nsg GUI, go to the GUI section **Submit new NSG job**  and click the button **Browse...**. A window will pop up requesting the type of file to be open, a zip file or a folder. To follow this tutorial, select **Zip file** and then navigate to the folder *.../nsgportal/demos/demo_jobs/* and select the zip file *TestingEEGLABNSG.zip*. Although we use the zip file option in this demo, a folder containing the job files may be selected similarly. The 'job' file must consist of the data to be used for the computation and a MATLAB script (.m) to execute. If functions that do not belong to MATLAB or EEGLAB are used in your script, you should add them to the file as well.
 
  Once selected the job file, the list of *.m* files in the job zip file will appear in the list of **Matlab scripts to execute**. From here, select the file that must be executed in NSG. In this tutorial, we will select 'run_ica_nsg.m'. 
-Notice in the edit ***Job ID (default or custom)*** that a Job ID has been assigned to the job. This job ID is a unique identifier provided to NSG to locate your job. The default job ID assigned is the combination of the job file name and a random number. We encourage users to change this field and set a more meaningful name. Recall, this is a unique ID, so do not use one ID that is being used! In this tutorial we will identify our job as *nsgtutorial*:
+Notice in the edit ***Job ID (default or custom)*** that a Job ID has been assigned to the job. This job ID is a unique identifier provided to NSG to locate your job. The default job ID assigned is the combination of the job file name and a random number. We encourage users to change this field and set a more meaningful name. Recall, this is a unique ID, so do not use one ID that was used before! In this tutorial we will identify our job as *nsgtutorial*.
 
 Additional options, e.g. running time allocated in NSG, can be defined in the edit **NSG run options**, in this tutorial we will set the running time to 0.5 Hrs by entering the option:  *'runtime' 0.5*.
 With the exception of the path to the job file, the GUI at this point of the tutorial should look like the following:
@@ -31,7 +31,7 @@ With the exception of the path to the job file, the GUI at this point of the tut
 <img src="https://github.com/sccn/nsgportal/blob/master/docs/img/pop_nsg_job2send.jpg" alt="drawing" width="600"/>
 </center>
 
-After this, you may click the button **Run job on NSG** to submit the job to NSG. But don't do this yet!. You may want to test your job submission before that, right?
+After this, you may click the button **Run job on NSG** to submit the job to NSG. But don't do this yet! You may want to test your job submission before that, right?
 
 ## Testing your job locally
 A job can be tested locally on your computer before being submitted to NSG. For this, a downscaled version of the job should be used (otherwise will deceive the purpose of using HPC). For example, if your NSG job runs a loop several times, you may in your local test perform only one iteration of the loop. The purpose of this test is to check the script you want to execute in NSG. The downscaling should not affect the ability of the script to run. In this tutorial, we will use a script ('*run_ica_nsg_downscaled.m*') similar to the one to be executed in NSG but without actually computing ICA. 
