@@ -24,7 +24,7 @@ To submit a job from the pop_nsg GUI, go to the GUI section **Submit new NSG job
 Notice in the edit ***Job ID (default or custom)*** that a Job ID has been assigned to the job. This job ID is a unique identifier provided to NSG to locate your job. The default job ID assigned is the combination of the job file name and a random number. We encourage users to change this field and set a more meaningful name. Recall, this is a unique ID, so do not use one ID that is being used! In this tutorial we will identify our job as *nsgtutorial*:
 
 Additional options, e.g. running time allocated in NSG, can be defined in the edit **NSG run options**, in this tutorial we will set the running time to 0.5 Hrs by entering the option:  *'runtime' 0.5*.
-With the exception of the path to the job file, the GUI at this point of the tutorial may look like the following:
+With the exception of the path to the job file, the GUI at this point of the tutorial should look like the following:
 
  <!-- Defining JOB ID -->
 <center>
