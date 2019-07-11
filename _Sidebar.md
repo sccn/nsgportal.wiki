@@ -4,8 +4,8 @@
 * [Using the Open EEGLAB Portal](Using-the-Open-EEGLAB-Portal)
 # EEGLAB plug in to NSG: nsportal
 * [Setting up the plug-in](Setting-up-the-plug-in)
-* [nsgportal plug-in GUI](https://github.com/sccn/nsgportal/wiki/nsgportal-graphical-user-interface:-pop_nsg)
-* [nsgportal command line tools](nsgportal-command-line-tools)
+* [Nsgportal plug-in GUI](https://github.com/sccn/nsgportal/wiki/nsgportal-graphical-user-interface:-pop_nsg)
+* [Nsgportal command line tools](nsgportal-command-line-tools)
 * [Running AMICA on NSG](https://sccn.ucsd.edu/wiki/AMICA#How_to_run_AMICA.3F_Option_2:_Neuroscience_Gateway_.28NSG.29)
 # Tutorials
 * [Tutorial 1: Creating and managing an NSG job from the _pop_nsg_ GUI](Creating-and-managing-a-job-from-pop_nsg-GUI)
