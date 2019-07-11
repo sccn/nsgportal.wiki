@@ -68,7 +68,7 @@ In the code above, the plug-in deals with the  *pop_icansg.m* inputs. The code s
 
 ### Section 2: Create a temporary folder and save the input data to it. 
 
-In the first part of this section, your NSG credentials and options (including the location of output folder to receive the results) are retrieved by invoking *nsg_info.m*. These options, of course, must already have been put in place using *pop_nsginfo.m* as [explained here](https://github.com/sccn/nsgportal/wiki/Using-EEGLAB-plug-in-to-NSG#setting-credentials). 
+In the first part of this section, your NSG credentials and options (including the location of output folder to receive the results) are retrieved by invoking *nsg_info.m*. These options, of course, must already have been put in place using *pop_nsginfo.m* as [explained here](https://github.com/sccn/nsgportal/wiki/Setting-up-the-plug-in). 
 This information is used to create a temporary folder (here *icansgtmp*) in the NSG output folder (as defined in *pop_nsginfo.m*).
 The location of the temporary output folder is freely selectable. Here we use the output folder defined in the NSG options, as we assume the user has permissions to write and modify files in this location (since the option was previously defined by the user).
 
