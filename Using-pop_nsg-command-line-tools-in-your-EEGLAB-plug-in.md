@@ -123,7 +123,8 @@ pop_saveset(EEG, 'filename', 'tempdatafile.set');
 In Sections 2 and 3, the job files were created in the folder *icansgtmp*. In this section, the job will be submitted to NSG. (This part of the code may look similar the one used in the [Tutorial 2](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line)).
 
 ```
-jobstruct = pop_nsg('run',tmpJobPath,'filename', 'icansg_job.m', 'jobid', jobID,'runtime', 0.5);  % run the job via NSG
+jobstruct = pop_nsg('run',tmpJobPath,'filename', 'icansg_job.m', ...
+                    'jobid', jobID,'runtime', 0.5);              % run the job via NSG
 ```
 Observe here that although some default NSG options are hard-coded in the *pop_nsg* code, it is possible for the programmer to allow users to specify some or all of these options using the pop-up parameter input window. Else, the plug-in function may end here (Section 4); in this case the user can be set to periodically check for changes in the NSG job status in the *pop_nsg* pop-up window. The job may remain for some time in the NSG job queue waiting to be processed. Thus, you may not want the *pop_nsg* function and function window to remain active until the job finishes; thus, you may either allow the user to maintain *pop_nsg* running, so as to wait for job completion, or the user can choose to end the *pop_nsg* and/or EEGLAB session and then log back in to check on the NSG job status at some later time. If you *do* want the plug-in to hang until the NSG job is finished, then continue the function code as below:
 
@@ -133,8 +134,9 @@ Next, we perform periodic job status polling using *nsg_recurspoll.m*.
  
 ```
 POLL_INTERVAL = 60;  % use a (default) 60-second polling interval value
-jobstructout = nsg_recurspoll(jobstruct,'pollinterval', POLL_INTERVAL); % recursively poll for NSG job status 
-                                                                        % and display latest results
+jobstructout = nsg_recurspoll(jobstruct,...
+                  'pollinterval', POLL_INTERVAL); % recursively poll for NSG job status 
+                                                  % and display latest results
 ```
 The function will now retrieve the status of the submitted NSG job every 60 seconds (via the argument to option *'pollinterval'*), continuing to run until the job is completed. **Note**: We advise making this polling mode optional, as the user may rather wish to perform other work in EEGLAB and check the status of the job later.
 
