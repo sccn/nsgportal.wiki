@@ -125,7 +125,8 @@ In Sections 2 and 3, the job files were created in the folder *icansgtmp*. In th
 ```
 MAX_RUN_HOURS = 0.5;
 jobstruct = pop_nsg('run',tmpJobPath,'filename', 'icansg_job.m', ...
-                    'jobid', jobID,'runtime', MAX_RUN_HOURS);     % run the job via NSG (ask for up to 30 min runtime
+                    'jobid', jobID,'runtime', MAX_RUN_HOURS);  % run the job via NSG; here 
+                                                               % ask for up to 30 min runtime
 ```
 Observe here that although some default NSG options are hard-coded in the *pop_nsg* code, it is possible for the programmer to allow users to specify some or all of these options using the pop-up parameter input window. Else, the plug-in function may end here (Section 4); in this case the user can be set to periodically check for changes in the NSG job status in the *pop_nsg* pop-up window. The job may remain for some time in the NSG job queue waiting to be processed. Thus, you may not want the *pop_nsg* function and function window to remain active until the job finishes; thus, you may either allow the user to maintain *pop_nsg* running, so as to wait for job completion, or the user can choose to end the *pop_nsg* and/or EEGLAB session and then log back in to check on the NSG job status at some later time. If you *do* want the plug-in to hang until the NSG job is finished, then continue the function code as below:
 
