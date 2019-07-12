@@ -12,20 +12,20 @@ The example plug-in (*pop_icansg*) implemented for this tutorial is distributed 
 In the plug-in folder you will find two  files, [eegplugin_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/eegplugin_icansg.m) and [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).
  The first function enables the user to launch the plug-in from the EEGLAB menu and provides the current EEG dataset structure (the dataset currently loaded in EEGLAB) as an input to *pop_icansg.m*. An explanation of the syntax used in this function can be found in [this EEGLAB wiki section](https://sccn.ucsd.edu/wiki/A07:_Contributing_to_EEGLAB#How_to_write_an_EEGLAB_extension)  
  
-The second function will be the focus of this tutorial. The aim of the plug-in is to perform ICA decomposition via NSG using one of two implemented decomposition approaches, 'runica' or 'jader', that perform Infomax and JADE ICA decomposition, respectively. If called from the EEGLAB menu (see figure below) the plug-in will use the current EEG dataset structure in EEGLAB, and will pop up an option entry window asking which ICA method to use. 
+The second function will be the focus of this tutorial. The aim of the plug-in is to perform ICA decomposition via NSG using one of two implemented decomposition approaches, 'runica' or 'jader', that performs Infomax or JADE ICA decomposition, respectively. If called from the EEGLAB menu (by manually selecting the EEGLAB gui menu item specified in the *eegplugin_icansg* function), the plug-in will use the current EEG dataset structure loaded into EEGLAB, and will pop up an option entry window asking which ICA method to use (see figure below). 
 
 <center>
 <img src="https://github.com/sccn/nsgportal/blob/master/docs/img/plugin_icansg.jpg" alt="drawing" width="600"/>
 </center>
 
-The plug-in can also be called from the MATLAB command line; in this case, you may pass as input the EEG set structure you want to decompose and the decomposition method. The sample code below computes ICA decomposition via NSG on the currently loaded (EEG structure) dataset (using *'runica'*) *without* popping up a parameter input window:
+The pop-function (*pop_icansp*)can also be called from the MATLAB command line; in this case, you may pass as input the EEG dataset structure you want to decompose as well as the decomposition method to apply to the data. The sample code below specifies both the EEG dataset structure to operate on and the ICA decomposition type to apply; it thus will perform ICA decomposition via NSG on the currently loaded (EEG structure) dataset (using *'runica'*) *without* popping up a parameter input window:
 
 `OUT_EEG = pop_icansg(EEG,'icatype','runica')`
 
-After calling and executing the plug-in, the function *pop_icansg* will create a folder containing the data and scripts required to submit an NSG job. The plug-in then submits the job to NSG, and when the job finishes, will retrieve and return the EEG dataset plus its ICA decomposition. This processing proceeds in the following steps:
+After calling and executing the plug-in, the function *pop_icansg* will have created a folder containing the data and scripts required to submit an NSG job. The plug-in will then submit that job to NSG, and when the job finishes, will retrieve and return the EEG dataset plus its ICA decomposition. This processing proceeds in the following steps:
 
 1.  Accept the inputs (else, flag any that are uninterpretable)
-2.  Create a temporary folder and saving the input data to it 
+2.  Create a temporary folder and save the input data to it 
 3.  Compose the m-file MATLAB script to be executed via NSG
 4.  Submit the job to NSG
 5.  Optionally activate periodic NSG polling for job completion 
@@ -58,19 +58,18 @@ if nargin < 2  % Pop up window call: No ICA method specified; pop up the paramet
     else
         return;
     end
-else
-    % Command line call specifying the ICA decomposition method -- no pop-up parameter input window is created.
+else % Command line call specifying the ICA decomposition method -- no pop-up parameter input window is created.
     options = varargin;   
 end
 ```
 
-In the code above, the plug-in deals with the  *pop_icansg.m* inputs. The code supports the two ways of invoking the plug-in, from the EEGLAB menu (see the **Pop-up window call** code section above) and by a MATLAB command line call (see the **Command line call** section). If the function is called with only one argument (specifying the EEG set to decompose), the code pops up a parameter input window asking which ICA algorithm to use. The selected option is stored in the variable *options*. If the command line call provides the ICA algorithm to use (using the optional input '*icatype*'), then the function will assign its argument to the variable *options*.
+In the code subsection above, the plug-in handles the  *pop_icansg* function inputs. The code supports the two ways of invoking the plug-in, from the EEGLAB menu (see the **Pop-up window call** code section above) and by a MATLAB command line call (see the **Command line call** section). If the function is called with only one argument (specifying the EEG set to decompose), the code pops up a parameter input window asking which ICA algorithm to use. The selected option is stored in the variable *options*. If the command line call provides the ICA algorithm to use (using the optional input '*icatype*'), then the function will assign its argument to the variable *options*.
 
 ### Section 2: Create a temporary folder and save the input data to it. 
 
-In the first part of this section, your NSG credentials and options (including the location of output folder to receive the results) are retrieved by invoking *nsg_info.m*. These options, of course, must already have been put in place using *pop_nsginfo.m* as [explained here](https://github.com/sccn/nsgportal/wiki/Setting-up-the-plug-in). 
+In the first part of this section, your NSG credentials and options (including the location of output folder to receive the results) are retrieved by invoking *nsg_info.m*. These options, of course, must already have been stored in *nsg_info.m* using *pop_nsginfo.m* as [explained here](https://github.com/sccn/nsgportal/wiki/Setting-up-the-plug-in). 
 This information is used to create a temporary folder (here *icansgtmp*) in the NSG output folder (as defined in *pop_nsginfo.m*).
-The location of the temporary output folder is freely selectable. Here we use the output folder defined in the NSG options, as we assume the user has permissions to write and modify files in this location (since the option was previously defined by the user).
+The location of the temporary output folder is freely selectable. Here we use the output folder defined in the NSG options, as we assume the user has permissions to write and modify files in this location (since that option was previously defined by the user).
 
 ```
 nsg_info;                   % Get the name and path of the temporary folder
@@ -90,8 +89,8 @@ Next, save the input data in the temporary folder via the following code:
 
 ```
 % Save data in the folder previously created. 
-% Here you may change the filename to match 
-% the one in the script to be executed via NSG
+% Here you may change the filename to match the one
+% in the script to be executed via NSG
 
 pop_saveset(EEG,'filename', EEG.filename, 'filepath',tmpJobPath);
 ```
@@ -109,7 +108,7 @@ fprintf(fid, 'EEG = pop_ica(EEG, ''%s'',''%s'');\n', options{1},options{2});
 fprintf(fid, 'pop_saveset(EEG, ''filename'', ''%s'');\n',EEG.filename);
 fclose(fid);
 ```
-If, as here, the *icatype* is 'runica' and the EEG file name is *tempdatafile.set*, the script to be run via NSG will be the following:
+If, as here, the *icatype* is 'runica' and the EEG file name is *tempdatafile.set*, the script to be run via NSG will then read as follows:
 ```
 eeglab;                                     % The composed script to be run via NSG 
 EEG = pop_loadset('tempdatafile.set');
@@ -119,45 +118,45 @@ pop_saveset(EEG, 'filename', 'tempdatafile.set');
 
 ### Section 4: Submit the job to NSG
 
-In Sections 2 and 3, the job files were created in the folder *icansgtmp*. In this section, the job will be submitted to NSG. (This part of the code may looks similar the one used in the [Tutorial 2](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line)).
+In Sections 2 and 3, the job files were created in the folder *icansgtmp*. In this section, the job will be submitted to NSG. (This part of the code may look similar the one used in the [Tutorial 2](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line)).
 
 ```
-jobstruct = pop_nsg('run',tmpJobPath,'filename', 'icansg_job.m', 'jobid', jobID,'runtime', 0.5); 
+jobstruct = pop_nsg('run',tmpJobPath,'filename', 'icansg_job.m', 'jobid', jobID,'runtime', 0.5);  % run the job via NSG
 ```
-Observe here that although some NSG options are hard-coded in the plug-in code, it is possible for the programmer to allow users to specify these options using the parameter input window.
-
-Alternatively, the plug-in function may end here (Section 4); in this case the user can be routed to track changes in the job status in the *pop_nsg* pop-up window. Notice that the jobs may take some time to be processed in the NSG job queue. Thus, you may not want the function to remain active until the job finishes; if so, simply allow the user to use *pop_nsg* to wait for job completion or to end the EEGLAB session and log in to check on the NSG job status at some later time. If you *do* want the plug-in to hang until the NSG job is finished, then continue the function code as below:
+Observe here that although some default NSG options are hard-coded in the *pop_nsg* code, it is possible for the programmer to allow users to specify some or all of these options using the pop-up parameter input window. Else, the plug-in function may end here (Section 4); in this case the user can be set to periodically check for changes in the NSG job status in the *pop_nsg* pop-up window. The job may remain for some time in the NSG job queue waiting to be processed. Thus, you may not want the *pop_nsg* function and function window to remain active until the job finishes; thus, you may either allow the user to maintain *pop_nsg* running, so as to wait for job completion, or the user can choose to end the *pop_nsg* and/or EEGLAB session and then log back in to check on the NSG job status at some later time. If you *do* want the plug-in to hang until the NSG job is finished, then continue the function code as below:
 
 ### Section 5: Activate periodical job status polling from NSG
 
 Next, we perform periodic job status polling using *nsg_recurspoll.m*.
  
 ```
-jobstructout = nsg_recurspoll(jobstruct,'pollinterval', 60);
+POLL_INTERVAL = 60;  % use a (default) 60-second polling interval value
+jobstructout = nsg_recurspoll(jobstruct,'pollinterval', POLL_INTERVAL); % recursively poll for NSG job status 
+                                                                        % and display latest results
 ```
-The function will now retrieve the status of the submitted NSG job every 60 seconds (via the argument to option *'pollinterval'*), continuing to run until the job is completed. **Note**: Consider making this polling mode optional, as the user may rather wish to perform other work in EEGLAB and check the status of the job later.
+The function will now retrieve the status of the submitted NSG job every 60 seconds (via the argument to option *'pollinterval'*), continuing to run until the job is completed. **Note**: We advise making this polling mode optional, as the user may rather wish to perform other work in EEGLAB and check the status of the job later.
 
 ### Section 6: Download the NSG job data and results
 
-After the function *nsg_recurspoll.m* exits, the download the NSG job results using:
+After the function *nsg_recurspoll.m* exits, the download the NSG job results using another call to *pop_nsg*.
 ```
 pop_nsg('output',jobstructout); 
 ```
 
 ### Section 7: Delete the job from the user's NSG job list
 
-The NSG job record can then be removed from the user's NSG job list. 
+You can then again call *pop_nsg* to remove the NSG job record from the user's NSG job list. 
 
 ```
 pop_nsg('delete',jobstructout);
 ```
 In general, it is good practice to remove the job record once its results are retrieved. This will avoid cluttering your NSG account with jobs that are no longer active.
 
-For the sake of simplicity, in our example we use a hard-coded job ID. This may be sufficient *if* no other job is submitted via this plug-in while a earlier similar job is still in the NSG processing queue, and if previous NSG job records have been deleted (as demonstrated below) after retrieving their results. However, if you want to allow multiple concurrent job submissions to be active in the NSG job queue, we encourage you to generate individual job IDs, so that NSG job label confounds do not arise. 
+For the sake of simplicity, in our example we use a hard-coded job ID. This may be sufficient *if* no other job is submitted (by anyone) via this plug-in while a earlier *pop_icansg* job is still in the NSG processing queue, and if previous NSG job records have been deleted (as demonstrated below) after retrieving their results. However, if you want to allow multiple concurrent job submissions to be active in the NSG job queue, we encourage you to generate individual job IDs, so that NSG job label confounds do not arise. See MATLAB function *rand* for clues how to do this.
 
 ### Section 8: Load the NSG job results into EEGLAB and return the results from the calling function
 
-Here, the EEG data *and* its computed ICA decomposition are loaded into EEGLAB and returned in the function output. Here, we use the output folder path defined in *nsg_info.m*.
+Here, the EEG data *and* its computed ICA decomposition are loaded into EEGLAB and returned in the function output. Here, we use the default output folder path defined in *nsg_info.m*.
 
 ```
 OUT_EEG = pop_loadset(EEG.filename, fullfile(outputfolder, ['nsgresults_' jobID],foldername));
@@ -165,7 +164,7 @@ OUT_EEG = pop_loadset(EEG.filename, fullfile(outputfolder, ['nsgresults_' jobID]
 
 ## Example of executing *pop_icansg*
 
-In this example, we apply the completed plug-in *pop_icansg* to a sample EEG dataset:
+In this example, we apply the completed plug-in, consisting of two functions, *eegplugin_icansg* and  *pop_icansg* to a sample EEG dataset:,
 
 ### Load data
 
@@ -176,8 +175,8 @@ In this example, we apply the completed plug-in *pop_icansg* to a sample EEG dat
 
 ### Call the plug-in *pop_icansg*
 
-We now compute the ICA decomposition of the loaded EEG dataset using *pop_icansg*, selecting the 'runica' method. To perform this, select EEGLAB menu item **Tools > Run ICA via NSG** and then select the ICA method 'runica' in the pop up parameter selection window. Press OK, after the selection.
- Else, to execute the same process but from the command line, use the following command:
+We now compute the ICA decomposition of the loaded EEG dataset using *pop_icansg*, selecting the 'runica' method. To perform this, select EEGLAB menu item **Tools > Run ICA via NSG** and then select the ICA method 'runica' in the pop up parameter selection window. Press 'Ok', after the selection.
+Else, to execute the same process but from the command line, use the following command:
  
  ```
  OUT_EEG = pop_icansg(EEG,'icatype','runica');
@@ -185,7 +184,7 @@ We now compute the ICA decomposition of the loaded EEG dataset using *pop_icansg
  
 ### While waiting for the NSG job to complete
 
-After calling and executing *pop_icansg*,  you will see in the MATLAB command line window a message similar to this:
+After *pop_icansg* executes,  you will see in the MATLAB command line window accumulating messages similar to these:
 ```
 1  >> Scaling components to RMS microvolt
 2  >> Saving dataset...
@@ -224,12 +223,12 @@ After calling and executing *pop_icansg*,  you will see in the MATLAB command li
 35 >> Scaling components to RMS microvolt
 ```
 
-The first and second lines indicate that the dataset provided as an input was saved in the temporary folder *icansgtmp*. Lines 3 and 4 confirm that the job was submitted to NSG. Lines 5 to 14 provide periodic updates on the job status. Lines 15 to 32 detail the process of downloading the job's results. The final lines 33-35 document loading the function output.
-Note that this is the whole output print of the job; to generate all these messages, the job must complete successfully. Consider this may take some time.
+The first and second lines indicate that the dataset provided as an input was saved in the temporary folder *icansgtmp*. Lines 3 and 4 confirm that the job was submitted to NSG. Lines 5 to 14 provide periodic updates on the job status (dated 60 seconds apart). Lines 15 to 32 detail the process of downloading the job's results. The final lines 33-35 document loading the function output.
+Note that this is the whole output print of the job; to generate all these messages, the job must complete successfully. Be aware this may take some time.
 
-If you are curious about the job generated by calling *pop_icansg*, check the folder you indicated should receive the output of the NSG job and go to the sub-folder '*icansgtmp*'. This will contain the data submitted to the NSG job and its output file(s).
+If you are curious about the job generated by calling *pop_icansg*, check the folder you indicated should receive the output of the NSG job, and list the sub-folder '*icansgtmp*'. This will contain the data submitted to the NSG job and its output file(s).
  
 ##  Summary
 
-Here we showed, via a simple example, how high-performance computing (HPC) resources accessible via NSG can be integrated seamlessly into an EEGLAB plug-in using *pop_nsg* command line tools.
-Note that this example is only a proof-of-concept example. Feel free to explore other implementation variations in your plug-ins. Note also that your plug-in should in nearly all cases give the user the option of computing on the local machine or via NSG. You should consider allowing the user to specify further NSG launch variables, and might also allow the NSG user to test the performance of the plug-in on a small subset of their data before launching a lengthy computation via NSG. 
+Here we showed, via a simple example, how high-performance computing (HPC) resources at the San Diego Supercomputer Center (SDSC), accessible via NSG, can be integrated seamlessly into an EEGLAB plug-in using the flexible *pop_nsg* command line tool.
+Note that this example is intended only a proof-of-concept example. Feel free to explore other implementation variations in your plug-ins. Note also that your plug-in should in nearly all cases give the user the option of computing on the local machine *else* via NSG. You should consider allowing the user to specify further NSG launch variables, and might also urge the NSG user to test the performance of the plug-in on a small subset of their data before launching a lengthy NSG computation. 
