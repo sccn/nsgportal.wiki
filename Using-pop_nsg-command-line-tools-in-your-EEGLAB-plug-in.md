@@ -4,7 +4,6 @@
   
    First, you will need to specify your NSG credential using *pop_nsginfo*, either via the EEGLAB menu selection **Tools > Send to NSG portal > Change NSG portal settings and credentials** or by calling the function *pop_nsginfo* on the command line. Make sure also that you have the *nsgportal* plug-in folder under *../eeglab/plugins*.
 
-   
 ## The sample plug-in *pop_icansg*
   
 The example plug-in (*pop_icansg*) implemented for this tutorial is distributed with the *nsgportal* plug-in files and can be found in *nsgportal/demos/demo_plugin/icansg/*. To install the plug-in, move the folder containing the plug-in (*icansg*) to *../eeglab/plugins* and restart EEGLAB.
@@ -12,10 +11,10 @@ The example plug-in (*pop_icansg*) implemented for this tutorial is distributed 
 In the plug-in folder you will find two  files, [eegplugin_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/eegplugin_icansg.m) and [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).
  The first function enables the user to launch the plug-in from the EEGLAB menu and provides the current EEG dataset structure (the dataset currently loaded in EEGLAB) as an input to *pop_icansg.m*. An explanation of the syntax used in this function can be found in [this EEGLAB wiki section](https://sccn.ucsd.edu/wiki/A07:_Contributing_to_EEGLAB#How_to_write_an_EEGLAB_extension)  
  
-The second function will be the focus of this tutorial. The aim of the plug-in is to perform ICA decomposition via NSG using one of two implemented decomposition approaches, 'runica' or 'jader', that performs Infomax or JADE ICA decomposition, respectively. If called from the EEGLAB menu (by manually selecting the EEGLAB gui menu item specified in the *eegplugin_icansg* function), the plug-in will use the current EEG dataset structure loaded into EEGLAB, and will pop up an option entry window asking which ICA method to use (see figure below). 
+The second function will be the focus of this tutorial. The aim of the plug-in is to perform ICA decomposition via NSG using one of two implemented decomposition approaches, 'runica' or 'jader', that performs Infomax or JADE ICA decomposition, respectively. If called from the EEGLAB menu (by manually selecting the EEGLAB gui menu item specified in the *eegplugin_icansg* function), the plug-in will use the current EEG dataset structure loaded into EEGLAB, and will pop up an option entry window asking which ICA method to use. The figure below shows the *eegplugin_icansg* menu item selected and the *pop_icansg* window popped up as a result. 
 
 <center>
-<img src="https://github.com/sccn/nsgportal/blob/master/docs/img/plugin_icansg.jpg" alt="drawing" width="600"/>
+<img src="https://github.com/sccn/nsgportal/blob/master/docs/img/plugin_runicansg.jpg" alt="drawing" width="600"/>
 </center>
 
 The pop-function (*pop_icansp*)can also be called from the MATLAB command line; in this case, you may pass as input the EEG dataset structure you want to decompose as well as the decomposition method to apply to the data. The sample code below specifies both the EEG dataset structure to operate on and the ICA decomposition type to apply; it thus will perform ICA decomposition via NSG on the currently loaded (EEG structure) dataset (using *'runica'*) *without* popping up a parameter input window:
@@ -24,7 +23,7 @@ The pop-function (*pop_icansp*)can also be called from the MATLAB command line; 
 
 After calling and executing the plug-in, the function *pop_icansg* will have created a folder containing the data and scripts required to submit an NSG job. The plug-in will then submit that job to NSG, and when the job finishes, will retrieve and return the EEG dataset plus its ICA decomposition. This processing proceeds in the following steps:
 
-1.  Accept the inputs (else, flag any that are uninterpretable)
+1.  Manage the inputs (else, flag any that are uninterpretable)
 2.  Create a temporary folder and save the input data to it 
 3.  Compose the m-file MATLAB script to be executed via NSG
 4.  Submit the job to NSG
@@ -35,7 +34,7 @@ After calling and executing the plug-in, the function *pop_icansg* will have cre
 
 The following subsections explain these steps in detail. The subsection headings are direct references to comment headings in [pop_icansg.m] (https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).  
  
-### Section 1: Accept the plug-in inputs 
+### Section 1: Manage the plug-in inputs 
 ```
 if nargin < 1   
     help pop_icansg;
