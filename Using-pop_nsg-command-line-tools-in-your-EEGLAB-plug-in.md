@@ -32,7 +32,7 @@ After calling and executing the plug-in, the function *pop_icansg* will have cre
 7.  Delete the job from your NSG job list
 8.  Load the results into EEGLAB and return them in the plug-in command output.
 
-The following subsections explain these steps in detail. The subsection headings are direct references to comment headings in [pop_icansg.m] (https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).  
+The following subsections explain these steps in detail. The subsection headings are direct references to comment headings in [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).  
  
 ### Section 1: Manage the plug-in inputs 
 ```
