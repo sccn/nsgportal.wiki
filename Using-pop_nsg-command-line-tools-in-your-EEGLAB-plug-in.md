@@ -44,7 +44,8 @@ end
 
 allalgs   = { 'runica' 'jader' }; 
 
-if nargin < 2  % Pop up window call: No ICA method specified; pop up the parameter input window.
+if nargin < 2  % Pop up window call: No ICA method specified; 
+               %           pop up the parameter input window.
    
     cb_ica = 'close(gcbo);';        
     promptstr    = { { 'style' 'text'       'string' 'ICA algorithm to use (click to select)' } ...
@@ -58,7 +59,8 @@ if nargin < 2  % Pop up window call: No ICA method specified; pop up the paramet
     else
         return;
     end
-else % Command line call specifying the ICA decomposition method -- no pop-up parameter input window is created.
+else % Command line call specifying the ICA decomposition method;
+     %  in this case no pop-up parameter input window is created.
     options = varargin;   
 end
 ```
