@@ -85,7 +85,7 @@ if exist(tmpJobPath,'dir'),
 end
 mkdir(tmpJobPath);                               % Make the temporary folder
 ```
-For the sake of simplicity, in our example we use a hard-coded job ID string (*jobID* above). This may be sufficient *if* no other job is submitted (by anyone) via this plug-in while a earlier *pop_icansg* job is still in the NSG processing queue, and if previous NSG job records have been deleted (as demonstrated below) after retrieving their results. However, if you want to allow multiple concurrent job submissions to be active in the NSG job queue, we encourage you to generate individual job IDs, so that NSG job label confounds do not arise. **See MATLAB function *rand* for clues how to do this.**
+For the sake of simplicity, in our example we use a hard-coded job ID string (*jobID* above). This may be sufficient *if* no other job is submitted (by anyone) via this plug-in while a earlier *pop_icansg* job is still in the NSG processing queue, and if previous NSG job records have been deleted (as demonstrated below) after retrieving their results. However, if you want to allow multiple concurrent job submissions to be active in the NSG job queue, we encourage you to generate individual job IDs, so that NSG job label confounds do not arise. See MATLAB function *rand* for clues how to do this.
 
 Next, save the input data in the temporary folder via the following code:
 
