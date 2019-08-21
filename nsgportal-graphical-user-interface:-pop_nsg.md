@@ -27,7 +27,7 @@ From this section of the GUI you will be able to test and submit a job for proce
 Component list:
 
  1. Edit **Job folder or zip file** : Full path to the zip file or folder for a job to submit to NSG
- 2. Button **Browse** button: Browse a zip file or folder for a job to submit to NSG
+ 2. Button **Browse**: Browse a zip file or folder for a job to submit to NSG
  3. Edit **Matlab script to execute**: Matlab script for NSG to execute upon job submission
  4. Button **Test job locally**:  Test job locally on this computer. A downscaled version of the job MUST be used.
  5. Edit **Job ID (default or custom)**: Unique identifier for the NSG job. Modify this field at your convenience.   
