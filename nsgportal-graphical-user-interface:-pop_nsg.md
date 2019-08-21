@@ -31,7 +31,7 @@ Component list:
  3. Edit **Matlab script to execute**: Matlab script for NSG to execute upon job submission
  4. Button **Test job locally**:  Test job locally on this computer. A downscaled version of the job MUST be used.
  5. Edit **Job ID (default or custom)**: Unique identifier for the NSG job. Modify this field at your convenience.   
- 6. Edit **NSG run options(see Help)**: NSG options for the job to be submitted. See *>> pop_nsg help* for the list of all options.
+ 6. Edit **NSG run options (see Help)**: NSG options for the job to be submitted. See *>> pop_nsg help* for the list of all options.
  7. Button **Run job on NSG**: Submit the job to run on NSG                
                                   
 ### Interacting with your jobs
