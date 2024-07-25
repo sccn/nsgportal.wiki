@@ -2,7 +2,7 @@
 <img src="https://github.com/nucleuscub/pop_nsg_wiki/blob/master/docs/img/nsg_mainpage.jpg?raw=true" alt="drawing" width="1000"/>
 </center>
 
-
+<br>
 
 See the project [README](https://github.com/sccn/nsgportal/blob/master/README.md) file for more information.
 
