@@ -1,7 +1,9 @@
 <center>
 <img src="https://github.com/nucleuscub/pop_nsg_wiki/blob/master/docs/img/nsg_mainpage.jpg?raw=true" alt="drawing" width="1000"/>
 </center>
-<p>
+
+
+
 See the project [README](https://github.com/sccn/nsgportal/blob/master/README.md) file for more information.
 
 Refer to the menus on the right for the different sections of this tutorial.
