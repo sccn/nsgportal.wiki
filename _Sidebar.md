@@ -8,6 +8,6 @@
 * [Nsgportal command line tools](nsgportal-command-line-tools)
 * [Scheme of plug-in functions call](scheme-of-plug-in-functions-call)
 # Tutorials
-* [Tutorial 1: GUI job management](Creating-and-managing-a-job-from-pop_nsg-GUI)
-* [Tutorial 2: Command line management](Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line)
-* [Tutorial 3: Using in other EEGLAB plug-ins](Using-pop_nsg-command-line-tools-in-your-EEGLAB-plug-in)
+* [Tutorial 1-GUI job management](Creating-and-managing-a-job-from-pop_nsg-GUI)
+* [Tutorial 2-Command line management](Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line)
+* [Tutorial 3-Using in other EEGLAB plug-ins](Using-pop_nsg-command-line-tools-in-your-EEGLAB-plug-in)
